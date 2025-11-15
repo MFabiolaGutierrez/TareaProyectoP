@@ -1,0 +1,17 @@
+<html>
+   <head>
+        <title>Información del Usuario</title> </head>
+    <body>
+        <h1>Información del Usuario</h1>    
+        <p>Nombre: {{ usuario.nombre }}</p>
+        <p>Edad: {{ usuario.edad }} años</p>
+        <p>Profesión: {{ usuario.profesion }}</p>
+        <p>Hobbies:</p>
+        <ul>
+            {% for hobby in usuario.hobbies %}
+                <li>{{ hobby }}</li>
+            {% endfor %}        
+        </ul>
+    </body>
+
+</html>

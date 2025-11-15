@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-danger fw-bold">Eliminar Compra</h2>
+
+    <div class="card shadow-sm p-4">
+        <div class="alert alert-danger text-center">
+            ¿Seguro que deseas eliminar la compra con ID 
+            <strong>{{ compra.id_compra }}</strong>?
+        </div>
+
+        <form method="POST" class="d-flex justify-content-center gap-2">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">
+                <i class="bi bi-trash"></i> Eliminar
+            </button>
+            <a href="{% url 'listar_compras' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

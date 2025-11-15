@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Clientes{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Listado de Clientes</h2>
+
+<p class="text-muted text-center">
+    Usuario: <strong class="text-warning">{{ user.username }}</strong> | 
+    Permisos: <strong class="{% if user.username == 'admin' %}text-success{% else %}text-info{% endif %}">
+        {% if user.username == 'admin' %}CRUD Completo{% else %}Solo Lectura{% endif %}
+    </strong>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            {% if puede_editar %}
+            <th>Acciones</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for cliente in clientes %}
+        <tr>
+            <td>{{ cliente.id_cliente }}</td>
+            <td>{{ cliente.nombre }}</td>
+            <td>{{ cliente.email }}</td>
+            {% if puede_editar %}
+            <td>
+                <a href="{% url 'actualizar_cliente' cliente.id_cliente %}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{% url 'eliminar_cliente' cliente.id_cliente %}" class="btn btn-sm btn-danger">Eliminar</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="{% if puede_editar %}4{% else %}3{% endif %}" class="text-center text-muted">
+                No hay clientes registrados
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if puede_editar %}
+<div class="text-center">
+    <a href="{% url 'crear_cliente' %}" class="btn btn-success mt-3">➕ Nuevo Cliente</a>
+</div>
+{% endif %}
+
+{% endblock %}

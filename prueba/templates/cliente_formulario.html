@@ -1,0 +1,11 @@
+{%extends "base.html"%}
+{% block content%}
+ <h1>Formulario Registro Cliente </h1>
+ <form action="" method="post">
+    {% csrf_token %}
+    {{ form.as_p}} 
+    <button type="submit"> Enviar </button> <br>
+    <button type="reset"> Cancelar </button>
+ </form>
+    
+{% endblock%}

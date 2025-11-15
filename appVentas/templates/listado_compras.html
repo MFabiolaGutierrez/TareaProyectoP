@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary fw-bold">Listado de Compras</h2>
+
+    <p class="text-muted text-center">
+        Usuario: <strong class="text-warning">{{ user.username }}</strong> | 
+        Permisos: <strong class="{% if user.username == 'admin' %}text-success{% else %}text-info{% endif %}">
+            {% if user.username == 'admin' %}CRUD Completo{% else %}Solo Lectura{% endif %}
+        </strong>
+    </p>
+
+    {% if puede_editar %}
+    <div class="d-flex justify-content-end mb-3">
+        <a href="{% url 'crear_compra' %}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Nueva Compra
+        </a>
+    </div>
+    {% endif %}
+
+    <div class="table-responsive shadow rounded">
+        <table class="table table-hover table-bordered align-middle text-center mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Tienda</th>
+                    <th>Monto</th>
+                    <th>Fecha</th>
+                    {% if puede_editar %}
+                    <th>Acciones</th>
+                    {% endif %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for compra in compras %}
+                <tr>
+                    <td>{{ compra.id_compra }}</td>
+                    <td>{{ compra.cliente.nombre }}</td>
+                    <td>{{ compra.tienda.nombre }}</td>
+                    <td>${{ compra.monto|floatformat:2 }}</td>
+                    <td>{{ compra.fecha|date:"d/m/Y" }}</td>
+
+                    {% if puede_editar %}
+                    <td>
+                        <a href="{% url 'actualizar_compra' compra.id_compra %}" 
+                           class="btn btn-sm btn-warning me-1">
+                            <i class="bi bi-pencil-square"></i> Editar
+                        </a>
+
+                        <a href="{% url 'eliminar_compra' compra.id_compra %}" 
+                           class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="{% if puede_editar %}6{% else %}5{% endif %}" class="text-center text-muted">
+                        No hay compras registradas
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

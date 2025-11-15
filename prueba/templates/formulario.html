@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1> Formulario Registro Cliente </h1>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for=""> Nombre</label>
+        <input type="text" name="nombre" id="nombre"><br><br>
+        <label for=""> Correo</label>
+        <input type="email" name="Correo" id="Correo"><br><br>
+        <label for=""> Anio de Naciminento</label>
+        <input type="number" name="anio_nacimiento" id="anio_nacimiento"><br><br>
+        <label for="">Pais</label>
+        <input type="text" name="pais" id="pais"><br><br>
+        <button type="submit"> Enviar </buttoon> <br>
+        <button type="reset"> Cancelar </button>
+    </form>
+
+    {% if datos %}
+        <h1> Datos recibidos </h1>
+        <p> Nombre: {{ datos.nombre }} </p>
+        <p> Correo: {{ datos.Correo }} </p>
+        <p> Anio de Nacimiento: {{ datos.anio_nacimiento }} </p>
+        <p> Edad: {{ datos.edad }} </p>
+        <p> Pais: {{ datos.pais }} </p>
+    {% else %}
+        <h2>NO HYA DATOS </h2>
+    {% endif %}
+{% endblock %}
+
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Equipo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f9f9f9;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+    }
+    #datosRecibidos {
+      margin-top: 20px;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+      color: #c00;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>REGISTRO DE EQUIPO</h2>
+
+  <form id="formEquipo" onsubmit="procesarFormulario(event)">
+    <label>Nombre del equipo:</label>
+    <select id="nomEquipo" required>
+      <option value="">Seleccione un equipo</option>
+      <option value="5 Fantásticos">5 Fantásticos</option>
+      <option value="Vencedores">Vencedores</option>
+      <option value="Titanes">Titanes</option>
+      <option value="Invencibles">Invencibles</option>
+    </select>
+
+    <label>Nombre del jefe:</label>
+    <select id="nombreJefe">
+      <option value="nom1">nom1</option>
+      <option value="nom2">nom2</option>
+      <option value="nom3">nom3</option>
+      <option value="nom4">nom4</option>
+      <option value="nom5">nom5</option>
+    </select>
+
+    <label>Membresía:</label>
+    <input type="number" id="membresia" value="180" required>
+
+    <label>Cantidad:</label>
+    <input type="number" id="cantidad" value="2" required>
+
+    <button type="submit">Aceptar</button>
+  </form>
+
+  <div id="datosRecibidos"></div>
+
+  <script>
+    function procesarFormulario(e) {
+      e.preventDefault();
+
+      const nomEquipo = document.getElementById('nomEquipo').value;
+      const jefe = document.getElementById('nombreJefe').value;
+      const membresia = parseFloat(document.getElementById('membresia').value);
+      const cantidad = parseInt(document.getElementById('cantidad').value);
+      const total = membresia * cantidad;
+
+      // Pedimos CI y verificamos si es par o impar
+      const ci = parseInt(prompt("Ingrese su CI:"));
+      const datos = `nom equipo: ${nomEquipo}<br>jefe: ${jefe}<br>total: ${total}`;
+
+      if (ci % 2 === 0) {
+        // Redirige a otra página (CI par)
+        const url = `datosrecibidos.html?nom=${encodeURIComponent(nomEquipo)}&jefe=${encodeURIComponent(jefe)}&total=${total}`;
+        window.location.href = url;
+      } else {
+        // Muestra en la misma página (CI impar)
+        document.getElementById("datosRecibidos").innerHTML = `
+          <h4>DATOS RECIBIDOS</h4>
+          ${datos}
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>
